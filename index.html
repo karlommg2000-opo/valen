@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            border: 8px solid #ffd700;
+        }
+        
+        h1 {
+            color: #ff6b8b;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #ffd700;
+            letter-spacing: 1px;
+        }
+        
+        .minions-container {
+            margin: 25px 0;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .minion-gif {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .valentine-btn {
+            padding: 20px 50px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            min-width: 180px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #yes-btn {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            border: 5px solid #388E3C;
+            transform: scale(1);
+        }
+        
+        #no-btn {
+            background: linear-gradient(to right, #F44336, #FF9800);
+            color: white;
+            border: 5px solid #D32F2F;
+            transform: scale(1);
+        }
+        
+        .valentine-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .valentine-btn:active {
+            transform: translateY(2px);
+        }
+        
+        #yes-btn:hover {
+            background: linear-gradient(to right, #388E3C, #689F38);
+        }
+        
+        #no-btn:hover {
+            background: linear-gradient(to right, #D32F2F, #F57C00);
+        }
+        
+        .banana {
+            position: absolute;
+            font-size: 2rem;
+            color: #FFD700;
+            z-index: 1;
+            text-shadow: 2px 2px 0 #000;
+            animation: floatBanana 8s infinite linear;
+            opacity: 0.8;
+        }
+        
+        @keyframes floatBanana {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30vw, 30vh) rotate(90deg);
+            }
+            50% {
+                transform: translate(60vw, 10vh) rotate(180deg);
+            }
+            75% {
+                transform: translate(20vw, 50vh) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        /* Different animation delays for multiple bananas */
+        .banana:nth-child(1) { animation-delay: 0s; top: 10%; left: 5%; font-size: 2.5rem; }
+        .banana:nth-child(2) { animation-delay: -1s; top: 20%; left: 80%; font-size: 2rem; }
+        .banana:nth-child(3) { animation-delay: -2s; top: 60%; left: 10%; font-size: 3rem; }
+        .banana:nth-child(4) { animation-delay: -3s; top: 80%; left: 70%; font-size: 2.2rem; }
+        .banana:nth-child(5) { animation-delay: -4s; top: 40%; left: 85%; font-size: 2.8rem; }
+        
+        .click-counter {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: bold;
+            background: #FFD700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 3px solid #ff6b8b;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .valentine-btn {
+                padding: 15px 35px;
+                font-size: 1.6rem;
+                min-width: 150px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .minions-container {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .valentine-btn {
+                padding: 12px 25px;
+                font-size: 1.4rem;
+                min-width: 120px;
+            }
+            
+            .minions-container {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating bananas -->
+    <div class="banana">🍌</div>
+    <div class="banana">🍌</div>
+    <div class="banana">🍌</div>
+    <div class="banana">🍌</div>
+    <div class="banana">🍌</div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        
+        <div class="minions-container">
+            <!-- Minions/Gru GIF -->
+            <img src="https://media.giphy.com/media/10FwycrnAkpshW/giphy.gif" alt="Minions Valentine" class="minion-gif">
+        </div>
+        
+        <div class="buttons-container">
+            <button class="valentine-btn" id="yes-btn">YES</button>
+            <button class="valentine-btn" id="no-btn">NO</button>
+        </div>
+        
+        <div class="click-counter" id="click-counter">No clicks: 0</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const clickCounter = document.getElementById('click-counter');
+            
+            // Track click counts
+            let noClicks = 0;
+            let yesSize = 1;
+            let noSize = 1;
+            
+            // No button functionality
+            noBtn.addEventListener('click', function() {
+                // Increase click count
+                noClicks++;
+                
+                // Update counter display
+                clickCounter.textContent = `No clicks: ${noClicks}`;
+                
+                // Make No button smaller
+                noSize = Math.max(0.3, noSize - 0.1);
+                noBtn.style.transform = `scale(${noSize})`;
+                
+                // Make Yes button bigger
+                yesSize = Math.min(3, yesSize + 0.15);
+                yesBtn.style.transform = `scale(${yesSize})`;
+                
+                // Change No button text based on clicks
+                const noTexts = [
+                    "NO", "ARE YOU SURE?", "REALLY?", "THINK AGAIN!", 
+                    "MAYBE?", "NOPE", "DEFINITELY NOT", "NEVER!", 
+                    "STOP CLICKING!", "I SAID NO!", "FINE, I'M SMALL NOW",
+                    "OK YOU WIN", "PLEASE STOP", "I'M DISAPPEARING"
+                ];
+                
+                const textIndex = Math.min(noClicks - 1, noTexts.length - 1);
+                noBtn.textContent = noTexts[textIndex];
+                
+                // Change button colors as it gets smaller
+                const redValue = Math.max(100, 255 - (noClicks * 15));
+                const orangeValue = Math.max(50, 255 - (noClicks * 20));
+                noBtn.style.background = `linear-gradient(to right, rgb(${redValue}, 50, 50), rgb(${orangeValue}, 100, 0))`;
+                
+                // Play funny sound for No button
+                playNoSound();
+                
+                // Add a funny animation to the minion GIF
+                const minionImg = document.querySelector('.minion-gif');
+                minionImg.style.transform = `scale(${1 + (noClicks * 0.05)}) rotate(${noClicks * 5}deg)`;
+                setTimeout(() => {
+                    minionImg.style.transform = 'scale(1) rotate(0deg)';
+                }, 300);
+            });
+            
+            // Yes button functionality
+            yesBtn.addEventListener('click', function() {
+                // Reset button sizes
+                yesSize = 1;
+                noSize = 1;
+                yesBtn.style.transform = `scale(${yesSize})`;
+                noBtn.style.transform = `scale(${noSize})`;
+                
+                // Reset No button text
+                noBtn.textContent = "NO";
+                
+                // Reset colors
+                yesBtn.style.background = 'linear-gradient(to right, #4CAF50, #8BC34A)';
+                noBtn.style.background = 'linear-gradient(to right, #F44336, #FF9800)';
+                
+                // Change the minion GIF to a happy one
+                const minionImg = document.querySelector('.minion-gif');
+                minionImg.src = "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+                
+                // Create banana explosion
+                createBananaExplosion();
+                
+                // Play celebration sound
+                playYesSound();
+                
+                // Change title to celebration
+                document.querySelector('h1').textContent = "YAY! YOU SAID YES! 🎉";
+                document.querySelector('h1').style.color = "#4CAF50";
+                
+                // Update counter to show success
+                clickCounter.textContent = "SUCCESS! Minions are happy! 🍌";
+                clickCounter.style.background = "#4CAF50";
+                clickCounter.style.color = "white";
+            });
+            
+            // Function to create banana explosion animation
+            function createBananaExplosion() {
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(() => {
+                        const banana = document.createElement('div');
+                        banana.textContent = '🍌';
+                        banana.style.position = 'fixed';
+                        banana.style.fontSize = Math.random() * 40 + 20 + 'px';
+                        banana.style.left = Math.random() * 100 + 'vw';
+                        banana.style.top = '50%';
+                        banana.style.zIndex = '100';
+                        banana.style.opacity = '1';
+                        banana.style.pointerEvents = 'none';
+                        
+                        document.body.appendChild(banana);
+                        
+                        // Animate the banana explosion
+                        const animation = banana.animate([
+                            { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+                            { transform: `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) scale(1.5) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                        ], {
+                            duration: Math.random() * 1500 + 1000,
+                            easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                        });
+                        
+                        // Remove banana after animation completes
+                        animation.onfinish = () => banana.remove();
+                    }, i * 50);
+                }
+            }
+            
+            // Function to play yes sound
+            function playYesSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    // Create a happy minion-like sound
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(() => {
+                            const oscillator = audioContext.createOscillator();
+                            const gainNode = audioContext.createGain();
+                            
+                            oscillator.connect(gainNode);
+                            gainNode.connect(audioContext.destination);
+                            
+                            // Happy ascending notes
+                            oscillator.frequency.setValueAtTime(300 + (i * 100), audioContext.currentTime);
+                            
+                            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                            
+                            oscillator.start(audioContext.currentTime);
+                            oscillator.stop(audioContext.currentTime + 0.3);
+                        }, i * 100);
+                    }
+                } catch (e) {
+                    console.log("Audio context not supported");
+                }
+            }
+            
+            // Function to play no sound
+            function playNoSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    // Sad descending sound
+                    oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                    oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+                    oscillator.frequency.setValueAtTime(100, audioContext.currentTime + 0.2);
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                } catch (e) {
+                    console.log("Audio context not supported");
+                }
+            }
+        });
+    </script>
+</body>
+</html>
